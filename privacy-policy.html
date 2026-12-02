@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="Privacy Policy for SignTrail — Login Method &amp; Account Memory Chrome extension. 100% local-first, zero passwords stored, zero external servers." />
+  <title>Privacy Policy — SignTrail</title>
+  <style>
+    :root {
+      --canvas: #0b0d10;
+      --surface: #12161c;
+      --elevated: #181d25;
+      --line: #232934;
+      --line-strong: #333c4b;
+      --ink: #f3f4f6;
+      --secondary: #9ca3af;
+      --muted: #6b7280;
+      --accent: #10b981;
+      --accent-ink: #6ee7b7;
+      --accent-bg: #112920;
+      --accent-border: #235242;
+      --amber: #f59e0b;
+      --amber-ink: #fcd28b;
+      --amber-bg: #261e14;
+      --amber-border: #594023;
+      --danger-ink: #fca5a5;
+      --danger-bg: #2a171c;
+      --danger-border: #633033;
+      --hero-glow: radial-gradient(ellipse 62% 280px at 50% 0, rgba(16, 185, 129, 0.14), transparent 100%);
+      --radius: 12px;
+      --mono: "JetBrains Mono", "Cascadia Code", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --canvas: #f8fafc;
+        --surface: #ffffff;
+        --elevated: #f1f5f9;
+        --line: #e2e8f0;
+        --line-strong: #cbd5e1;
+        --ink: #0f172a;
+        --secondary: #475569;
+        --muted: #64748b;
+        --accent: #059669;
+        --accent-ink: #047857;
+        --accent-bg: #ecfdf5;
+        --accent-border: #a7f3d0;
+        --amber: #d97706;
+        --amber-ink: #92400e;
+        --amber-bg: #fffbeb;
+        --amber-border: #fde68a;
+        --danger-ink: #991b1b;
+        --danger-bg: #fef2f2;
+        --danger-border: #fecaca;
+        --hero-glow: radial-gradient(ellipse 62% 260px at 50% 0, rgba(16, 185, 129, 0.12), transparent 100%);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--hero-glow), var(--canvas);
+      background-repeat: no-repeat;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      padding: 0.14em 0.42em;
+      border-radius: 5px;
+      background: var(--elevated);
+      border: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+
+    /* Zero-JS Language Switcher */
+    .lang-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .doc-ru { display: none; }
+    #lang-ru:checked ~ .page .doc-en { display: none; }
+    #lang-ru:checked ~ .page .doc-ru { display: block; }
+    #lang-en:checked ~ .page .lang-switch label[for="lang-en"],
+    #lang-ru:checked ~ .page .lang-switch label[for="lang-ru"] {
+      background: var(--accent);
+      color: #051c13;
+      border-color: var(--accent);
+    }
+    #lang-en:focus-visible ~ .page .lang-switch label[for="lang-en"],
+    #lang-ru:focus-visible ~ .page .lang-switch label[for="lang-ru"] {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .page {
+      width: min(880px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      color: var(--accent-ink);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 9px;
+      padding: 2px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      gap: 4px;
+    }
+    .lang-switch label {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .lang-switch label:hover { color: var(--ink); }
+
+    .hero {
+      padding: 32px 0 24px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 15px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+    .meta-row strong { color: var(--ink); font-weight: 600; }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px 0 28px;
+    }
+    .pill-card {
+      padding: 14px 15px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .pill-card strong {
+      display: block;
+      font-size: 13px;
+      color: var(--accent-ink);
+      margin-bottom: 4px;
+    }
+    .pill-card span {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--secondary);
+    }
+
+    section.card {
+      margin-top: 16px;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    section.card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    section.card h3 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    section.card p { margin: 0 0 12px; }
+    section.card p:last-child { margin-bottom: 0; }
+    section.card ul, section.card ol {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+    section.card li { margin-bottom: 6px; }
+    section.card li:last-child { margin-bottom: 0; }
+
+    .callout {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .callout.never {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .callout.never strong.title { color: var(--danger-ink); }
+    .callout.warning {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+    .callout.warning strong.title { color: var(--amber-ink); }
+    .callout strong.title {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent-ink);
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--elevated);
+      color: var(--secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+      padding: 0;
+      list-style: none;
+    }
+    .badge-list li {
+      margin: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--elevated);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    .contact-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--amber);
+      background: var(--amber-bg);
+    }
+    .contact-box p { margin: 0 0 6px; }
+    .contact-box p:last-child { margin-bottom: 0; }
+    .contact-email {
+      display: inline-block;
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--amber-ink);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      section.card { padding: 18px; }
+    }
+    @media (max-width: 480px) {
+      .pill-grid { grid-template-columns: 1fr; }
+      .page { width: calc(100% - 24px); padding-top: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <input class="lang-radio" type="radio" name="policy-lang" id="lang-en" checked />
+  <input class="lang-radio" type="radio" name="policy-lang" id="lang-ru" />
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand" aria-label="SignTrail">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M9 8h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="m11.5 16 3 3 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>SignTrail</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <label for="lang-en">English</label>
+        <label for="lang-ru">Русский</label>
+      </div>
+    </header>
+
+    <!-- ======================== ENGLISH VERSION (DEFAULT) ======================== -->
+    <main class="doc-en" lang="en">
+      <div class="hero">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Local-First Privacy Policy</span>
+        <h1>SignTrail Privacy Policy</h1>
+        <p class="subtitle"><strong>SignTrail — Login Method &amp; Account Memory</strong> (Chrome Extension, Manifest V3)</p>
+        <div class="meta-row">
+          <span><strong>Effective Date:</strong> December 2, 2026</span>
+          <span><strong>Version Covered:</strong> 0.1.0 and later</span>
+          <span><strong>External Servers:</strong> None</span>
+        </div>
+      </div>
+
+      <div class="pill-grid" aria-label="Privacy highlights">
+        <div class="pill-card">
+          <strong>100% Local-First</strong>
+          <span>Records live inside your browser profile (<code>chrome.storage.local</code>).</span>
+        </div>
+        <div class="pill-card">
+          <strong>Zero Passwords Read</strong>
+          <span>Never reads password inputs, OTP codes, payment fields, cookies, or OAuth tokens.</span>
+        </div>
+        <div class="pill-card">
+          <strong>Zero External Servers</strong>
+          <span>No developer backend, no analytics, no telemetry, no ads, no third-party tracking.</span>
+        </div>
+        <div class="pill-card">
+          <strong>Optional Chrome Sync</strong>
+          <span>Off by default. Syncs solely via your own Google Chrome account if enabled.</span>
+        </div>
+      </div>
+
+      <section class="card" id="en-overview">
+        <h2>1. Overview &amp; Single Purpose</h2>
+        <p>
+          <strong>SignTrail — Login Method &amp; Account Memory</strong> (“SignTrail”) has a single purpose:
+          to remember <em>which sign-in method</em> and <em>which account</em> you previously used on each website,
+          and to visibly highlight the right option when you return—including highlighting your previously used Google
+          account inside multi-account Google Account Chooser dialogs and alerting you when you start signing in with
+          a different provider than the one you used before.
+        </p>
+        <p>
+          SignTrail runs entirely inside your browser. All extension code is bundled locally inside the extension
+          package (no remotely hosted code), and the extension makes <strong>zero network requests</strong> to any
+          developer-controlled or third-party analytics servers.
+        </p>
+      </section>
+
+      <section class="card" id="en-data-processed">
+        <h2>2. Data Processed &amp; Stored Locally</h2>
+        <p>To fulfill its single purpose, SignTrail processes and stores only the following minimal data locally in your browser profile:</p>
+        <ul>
+          <li>
+            <strong>Normalized site domain (<code>domain</code>):</strong> The registrable domain (eTLD+1) computed
+            locally with private suffixes enabled—so multi-tenant hosting subdomains remain isolated
+            (for example, <code>auth.figma.com</code> normalizes to <code>figma.com</code>, while
+            <code>app.github.io</code> stays <code>app.github.io</code>). Localhost and IP addresses keep their host
+            key; non-web browser URLs (<code>chrome://</code>, <code>about:</code>, <code>file://</code>) are ignored.
+          </li>
+          <li>
+            <strong>Login method (<code>method</code>):</strong> One of twelve supported method labels:
+            <ul class="badge-list" aria-label="Supported login methods">
+              <li>google</li><li>github</li><li>apple</li><li>microsoft</li>
+              <li>yandex</li><li>vk</li><li>discord</li><li>telegram</li>
+              <li>email_password</li><li>magic_link</li><li>passkey</li><li>other</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Account identifier (<code>identifier</code>):</strong> Your email address, username, or account
+            handle (or phone login handle when displayed on supported OAuth identity providers), or an empty string
+            when only the provider is known.
+          </li>
+          <li>
+            <strong>Optional display name &amp; user note (<code>displayName</code>, <code>note</code>):</strong>
+            The account display name shown on an OAuth chooser or FedCM claim, plus any optional personal note you
+            manually type in SignTrail.
+          </li>
+          <li>
+            <strong>Record metadata:</strong> Record origin (<code>auto_oauth</code>, <code>auto_fedcm</code>,
+            <code>auto_form</code>, <code>auto_passkey</code>, <code>import_google</code>, or <code>manual</code>),
+            confirmation flag (<code>confirmed</code>), first/last used timestamps (<code>firstUsedAt</code>,
+            <code>lastUsedAt</code>), and usage count (<code>count</code>). Up to 20 records are kept per domain.
+          </li>
+          <li>
+            <strong>Extension settings &amp; ignored domains:</strong> Your UI preferences (on-page overlay, OAuth
+            button highlight, Google Account Chooser highlight, dimming of other accounts, auto-scroll, toolbar badge,
+            and opt-in Chrome Sync toggle) and the list of site domains you explicitly excluded (<code>ignoredDomains</code>).
+          </li>
+          <li>
+            <strong>Transient OAuth session state (RAM only):</strong> While an OAuth sign-in popup or redirect is in
+            progress, SignTrail stores temporary correlation state in <code>chrome.storage.session</code> (memory-only,
+            expires in 2–5 minutes, removed when tabs close, and cleared automatically when your browser exits). It
+            holds only the originating site domain/origin, tab IDs, provider, selected account identifier, and a
+            one-way FNV-1a hash of the callback route (<code>origin + pathname</code>)—never full callback URLs,
+            query strings, fragments, or OAuth tokens.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" id="en-never-collected">
+        <h2>3. What SignTrail NEVER Collects, Reads, or Stores</h2>
+        <div class="callout never">
+          <strong class="title">Zero-Secret Architecture Guarantee</strong>
+          SignTrail is strictly a login-method memory aid—not a password manager or token store. By design in code,
+          SignTrail <strong>never</strong> reads, stores, logs, exports, or transmits any of the following:
+        </div>
+        <ul style="margin-top: 14px;">
+          <li><strong>Passwords:</strong> Never reads <code>input[type="password"].value</code> or any field with password-related <code>autocomplete</code>, name, ID, label, or placeholder attributes.</li>
+          <li><strong>One-Time Passcodes (OTP / 2FA / TOTP / PINs):</strong> Excludes <code>autocomplete="one-time-code"</code>, numeric verification inputs, secret-labeled fields, and rejects short numeric-only values (1–10 digits) on login forms.</li>
+          <li><strong>Payment &amp; Credit Card Data:</strong> Excludes <code>autocomplete="cc-*"</code> inputs and checkout/payment forms.</li>
+          <li><strong>Cookies &amp; Authorization Headers:</strong> SignTrail does not request <code>cookies</code> or <code>webRequest</code> permissions and never reads <code>document.cookie</code> or HTTP headers.</li>
+          <li><strong>OAuth Authorization Codes &amp; Access/Refresh/ID Tokens:</strong> Sensitive OAuth parameters (<code>code</code>, <code>access_token</code>, <code>refresh_token</code>, <code>id_token</code>, <code>client_secret</code>, <code>state</code>, etc.) are stripped from URLs before internal messaging. Callback verification checks only whether a result parameter is present without reading or storing its value, and a storage-layer filter blocks JWTs, tokens, and <code>Bearer</code> strings from being persisted.</li>
+          <li><strong>Raw FedCM JWTs &amp; Passkey Keys:</strong> When passively observing <code>navigator.credentials.get({ identity })</code> (FedCM), SignTrail decodes <em>only</em> the public <code>email</code>, optional <code>name</code>, and <code>iss</code> fields transiently in RAM and immediately discards the raw JWT. For Passkeys (<code>publicKey</code>), SignTrail records only the method <code>"passkey"</code> and never accesses or stores any cryptographic key material or assertion payload.</li>
+          <li><strong>General Browsing History:</strong> SignTrail never records or persists your general browsing history, full visited URLs, search queries, or page titles outside login events.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="en-storage-sync">
+        <h2>4. Local Storage, Optional Chrome Sync &amp; Zero Third-Party Sharing</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Storage Area</th>
+                <th>Default</th>
+                <th>What Is Stored &amp; Where It Lives</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>chrome.storage.local</code></td>
+                <td>Enabled</td>
+                <td>Your saved site login methods, account identifiers, optional notes, and settings. Stays strictly on your device inside your Chrome profile.</td>
+              </tr>
+              <tr>
+                <td><code>chrome.storage.session</code></td>
+                <td>Enabled (RAM only)</td>
+                <td>Short-lived OAuth popup/redirect correlation state (TTL 2–5 minutes). Survives Manifest V3 service worker hibernation and is wiped automatically when Chrome closes.</td>
+              </tr>
+              <tr>
+                <td><code>chrome.storage.sync</code></td>
+                <td><strong>OFF by default</strong></td>
+                <td>Activated <em>only</em> if you toggle on <em>“Sync via Chrome Sync”</em> in Settings. Stores a chunked snapshot (max 96 KB) of your records, settings, and SHA-256 deletion tombstones inside your own Google Chrome account sync storage so your devices stay in sync. Managed solely by Google Chrome Sync—the developer has zero access to this data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Zero developer servers &amp; zero third-party transfers:</strong> SignTrail has no backend servers,
+          no crash reporters, no analytics SDKs, no telemetry, and no advertisements. We never sell, rent, share, or
+          transfer your data to any third party.
+        </p>
+      </section>
+
+      <section class="card" id="en-google-import">
+        <h2>5. On-Demand Google Connections Import</h2>
+        <p>
+          SignTrail includes an optional cold-start helper for <code>https://myaccount.google.com/connections</code>
+          so you can quickly populate existing “Sign in with Google” apps.
+        </p>
+        <ul>
+          <li>The import content script remains <strong>completely dormant on page load</strong> and never scans automatically.</li>
+          <li>It runs <strong>only</strong> when you explicitly click the scan button inside the SignTrail popup or Options dashboard.</li>
+          <li>It reads only visible connected app names, candidate domains, and the active Google account email displayed on that page, presents an editable preview list, and saves <strong>only</strong> the items you check and confirm.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="en-permissions">
+        <h2>6. Browser Permissions Explained</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Why SignTrail Requests It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Stores login-method records locally (<code>storage.local</code>), holds ephemeral OAuth flow state in memory (<code>storage.session</code>), and supports optional user-enabled Chrome Sync (<code>storage.sync</code>).</td>
+              </tr>
+              <tr>
+                <td><code>webNavigation</code></td>
+                <td>Correlates OAuth popup windows and main-frame redirects (including via identity brokers such as Auth0, Firebase, Clerk, Amazon Cognito, Okta, or Supabase) back to the originating website domain without logging browsing history.</td>
+              </tr>
+              <tr>
+                <td>Site access (<code>http://*/*</code>, <code>https://*/*</code>)</td>
+                <td>Users sign in across arbitrary websites on the web. Broad site access allows SignTrail to detect login forms/OAuth buttons, display the isolated Shadow DOM reminder card, highlight matching accounts on OAuth choosers, run passive FedCM/Passkey detection, and read HTTP/HTTPS tab domains for OAuth correlation and toolbar badges.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="en-cws-limited-use">
+        <h2>7. Chrome Web Store User Data Policy &amp; Limited Use Compliance</h2>
+        <div class="callout">
+          <strong class="title">Limited Use Disclosure</strong>
+          SignTrail’s use and handling of information received from browser APIs and web pages strictly adheres to the
+          <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq/" target="_blank" rel="noopener noreferrer">Chrome Web Store User Data Policy</a>,
+          including the Limited Use requirements:
+          <ul style="margin-top: 8px;">
+            <li>Data is used exclusively to provide and improve SignTrail’s single user-facing feature (remembering and highlighting login methods and accounts per site).</li>
+            <li>Data is never sold or transferred to third parties outside approved cases (SignTrail transmits no data to developer or third-party servers).</li>
+            <li>Data is never used for personalized advertising, profiling, data brokering, or determining creditworthiness / lending purposes.</li>
+            <li>No human reads your data—all processing occurs locally in your browser.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" id="en-controls">
+        <h2>8. Your Controls, Data Export &amp; Deletion</h2>
+        <p>You have complete control over your local SignTrail database at all times:</p>
+        <ul>
+          <li><strong>View, edit, or delete records:</strong> Delete any individual account entry or an entire domain at any time from the popup or Options dashboard.</li>
+          <li><strong>Pause or exclude sites:</strong> Pause SignTrail globally in Settings or exclude specific domains via “Don’t show here” / Ignored Sites.</li>
+          <li><strong>Export &amp; import backups:</strong> Download a plain JSON backup (<code>signtrail-backup-YYYY-MM-DD.json</code>) or restore/merge from your own backup file in Options → Import &amp; Backup.</li>
+          <li><strong>Full 2-step deletion:</strong> Open <em>Options → Import &amp; Backup → Clear All Data</em> and confirm to wipe all local records, reset settings to defaults, clear <code>chrome.storage.session</code>, and propagate deletion to Chrome Sync if enabled.</li>
+          <li><strong>Uninstall:</strong> Removing SignTrail from Chrome permanently deletes all local extension storage (<code>chrome.storage.local</code> and <code>chrome.storage.session</code>).</li>
+        </ul>
+      </section>
+
+      <section class="card" id="en-contact">
+        <h2>9. Policy Updates &amp; Contact</h2>
+        <p>
+          If SignTrail’s data handling changes in a future version, this page will be updated with a new effective date
+          prior to publishing the update on the Chrome Web Store.
+        </p>
+        <div class="contact-box">
+          <p><strong>Privacy Questions &amp; Support Contact:</strong></p>
+          <p>
+            Email: <a class="contact-email" href="mailto:m9031934129@gmail.com">m9031934129@gmail.com</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================== RUSSIAN VERSION ======================== -->
+    <main class="doc-ru" lang="ru">
+      <div class="hero">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Локальная конфиденциальность</span>
+        <h1>Политика конфиденциальности SignTrail</h1>
+        <p class="subtitle"><strong>SignTrail — Память способов входа</strong> (расширение Chrome, Manifest V3)</p>
+        <div class="meta-row">
+          <span><strong>Дата вступления в силу:</strong> 2 декабря 2026 г.</span>
+          <span><strong>Версия:</strong> 0.1.0 и выше</span>
+          <span><strong>Внешние серверы:</strong> отсутствуют</span>
+        </div>
+      </div>
+
+      <div class="pill-grid" aria-label="Ключевые принципы конфиденциальности">
+        <div class="pill-card">
+          <strong>100% локально</strong>
+          <span>Все записи хранятся в профиле вашего браузера (<code>chrome.storage.local</code>).</span>
+        </div>
+        <div class="pill-card">
+          <strong>Без паролей и токенов</strong>
+          <span>Никогда не читает пароли, OTP-коды, карты, cookies или токены OAuth.</span>
+        </div>
+        <div class="pill-card">
+          <strong>Без своих серверов</strong>
+          <span>Нет бэкенда разработчика, аналитики, телеметрии, рекламы и трекеров.</span>
+        </div>
+        <div class="pill-card">
+          <strong>Chrome Sync по желанию</strong>
+          <span>Выключен по умолчанию. Синхронизация идёт только через ваш аккаунт Chrome.</span>
+        </div>
+      </div>
+
+      <section class="card" id="ru-overview">
+        <h2>1. Общие положения и единая цель</h2>
+        <p>
+          <strong>SignTrail — Память способов входа</strong> («SignTrail») создан для одной задачи: запоминать,
+          <em>каким способом входа</em> и <em>с каким аккаунтом</em> вы ранее авторизовывались на каждом сайте, и
+          наглядно подсвечивать нужный вариант при повторном визите — включая выделение нужного аккаунта в списке
+          аккаунтов Google и предупреждение, если вы открыли вход через другого провайдера.
+        </p>
+        <p>
+          SignTrail работает полностью внутри вашего браузера. Весь код расширения собран локально в пакет расширения
+          (удалённо загружаемый код не используется), а само расширение выполняет <strong>ноль сетевых запросов</strong>
+          к серверам разработчика или сторонним сервисам аналитики.
+        </p>
+      </section>
+
+      <section class="card" id="ru-data-processed">
+        <h2>2. Какие данные обрабатываются и хранятся локально</h2>
+        <p>Для выполнения своей единственной функции SignTrail обрабатывает и хранит локально в профиле браузера только минимальный набор данных:</p>
+        <ul>
+          <li>
+            <strong>Нормализованный домен сайта (<code>domain</code>):</strong> Регистрируемый домен (eTLD+1),
+            вычисляемый локально с учётом приватных суффиксов — сайты на общих хостингах изолируются друг от друга
+            (например, <code>auth.figma.com</code> → <code>figma.com</code>, а <code>app.github.io</code> остаётся
+            <code>app.github.io</code>). Для <code>localhost</code> и IP-адресов сохраняется их хост; служебные
+            адреса браузера (<code>chrome://</code>, <code>about:</code>, <code>file://</code>) игнорируются.
+          </li>
+          <li>
+            <strong>Способ входа (<code>method</code>):</strong> Один из 12 поддерживаемых способов:
+            <ul class="badge-list" aria-label="Поддерживаемые способы входа">
+              <li>google</li><li>github</li><li>apple</li><li>microsoft</li>
+              <li>yandex</li><li>vk</li><li>discord</li><li>telegram</li>
+              <li>email_password</li><li>magic_link</li><li>passkey</li><li>other</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Идентификатор аккаунта (<code>identifier</code>):</strong> Адрес электронной почты, имя
+            пользователя или логин (либо номер телефона, если он отображается как логин у поддерживаемого OAuth-провайдера),
+            или пустая строка, если известен только провайдер.
+          </li>
+          <li>
+            <strong>Необязательное имя и заметка (<code>displayName</code>, <code>note</code>):</strong> Отображаемое
+            имя аккаунта из окна выбора провайдера или FedCM, а также личная заметка, добавленная вами вручную.
+          </li>
+          <li>
+            <strong>Служебные метаданные записи:</strong> Источник записи (<code>auto_oauth</code>,
+            <code>auto_fedcm</code>, <code>auto_form</code>, <code>auto_passkey</code>, <code>import_google</code>,
+            <code>manual</code>), флаг подтверждения (<code>confirmed</code>), метки времени первого и последнего входа
+            (<code>firstUsedAt</code>, <code>lastUsedAt</code>) и счётчик входов (<code>count</code>). Для одного
+            домена хранится не более 20 записей.
+          </li>
+          <li>
+            <strong>Настройки расширения и список исключений:</strong> Ваши переключатели интерфейса (всплывающая
+            подсказка, подсветка кнопок OAuth, подсветка списка Google, приглушение остальных аккаунтов, автопрокрутка,
+            бейдж на иконке, включение Chrome Sync) и список доменов, для которых вы отключили подсказки
+            (<code>ignoredDomains</code>).
+          </li>
+          <li>
+            <strong>Временное состояние OAuth-сессии (только в RAM):</strong> Во время OAuth-перенаправления или
+            всплывающего окна входа SignTrail временно хранит контекст в <code>chrome.storage.session</code> (только в
+            оперативной памяти, срок жизни 2–5 минут, удаляется при закрытии вкладки и полностью очищается при закрытии
+            браузера). Сохраняются только домен/origin исходного сайта, ID вкладок, провайдер, выбранный идентификатор
+            аккаунта и односторонний хэш FNV-1a от маршрута callback (<code>origin + pathname</code>) — без полного
+            URL, параметров запроса, фрагментов и токенов.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" id="ru-never-collected">
+        <h2>3. Что SignTrail НИКОГДА не собирает, не читает и не хранит</h2>
+        <div class="callout never">
+          <strong class="title">Гарантия отсутствия секретов в коде</strong>
+          SignTrail — это памятка способов входа, а не менеджер паролей или хранилище токенов. По архитектуре кода
+          SignTrail <strong>никогда</strong> не считывает, не хранит, не экспортирует и не передаёт:
+        </div>
+        <ul style="margin-top: 14px;">
+          <li><strong>Пароли:</strong> Никогда не читает <code>input[type="password"].value</code> и поля с атрибутами <code>autocomplete</code>, именами, ID, подписями или placeholder, указывающими на пароль.</li>
+          <li><strong>Одноразовые коды (OTP / 2FA / TOTP / PIN):</strong> Исключает поля <code>autocomplete="one-time-code"</code>, числовые поля подтверждения, поля с метками секретов, а также отбрасывает короткие чисто цифровые значения (1–10 цифр) в формах входа.</li>
+          <li><strong>Платёжные данные и карты:</strong> Исключает поля с <code>autocomplete="cc-*"</code> и формы оплаты/оформления заказа.</li>
+          <li><strong>Cookies и заголовки Authorization:</strong> Расширение не запрашивает права <code>cookies</code> или <code>webRequest</code> и никогда не обращается к <code>document.cookie</code> или HTTP-заголовкам.</li>
+          <li><strong>Коды авторизации OAuth и токены (access / refresh / id_token):</strong> Конфиденциальные параметры URL (<code>code</code>, <code>access_token</code>, <code>refresh_token</code>, <code>id_token</code>, <code>client_secret</code>, <code>state</code> и др.) вырезаются до внутренней передачи сообщений. При возврате на callback проверяется только сам факт наличия результата без чтения и сохранения значений, а защитный фильтр хранилища блокирует запись JWT, токенов и строк <code>Bearer</code>.</li>
+          <li><strong>Исходные JWT FedCM и криптографические ключи Passkey:</strong> При пассивном наблюдении за <code>navigator.credentials.get({ identity })</code> (FedCM) SignTrail декодирует в оперативной памяти <em>только</em> публичные поля <code>email</code>, необязательное <code>name</code> и <code>iss</code>, после чего немедленно отбрасывает исходный JWT. Для Passkey (<code>publicKey</code>) сохраняется только способ входа <code>"passkey"</code> без доступа к ключам и криптографическим данным.</li>
+          <li><strong>Общую историю посещений:</strong> Расширение никогда не ведёт и не сохраняет историю посещённых вами страниц, полные URL, поисковые запросы или заголовки вкладок вне событий входа.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="ru-storage-sync">
+        <h2>4. Локальное хранение, опциональный Chrome Sync и отсутствие серверов</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Хранилище</th>
+                <th>По умолчанию</th>
+                <th>Что хранится и где находится</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>chrome.storage.local</code></td>
+                <td>Включено</td>
+                <td>Ваши сохранённые способы входа, идентификаторы аккаунтов, заметки и настройки. Хранится строго локально на вашем устройстве в профиле Chrome.</td>
+              </tr>
+              <tr>
+                <td><code>chrome.storage.session</code></td>
+                <td>Включено (только RAM)</td>
+                <td>Кратковременное состояние активной OAuth-сессии (TTL 2–5 минут). Переживает «засыпание» сервис-воркера Manifest V3 и автоматически стирается при закрытии браузера.</td>
+              </tr>
+              <tr>
+                <td><code>chrome.storage.sync</code></td>
+                <td><strong>ВЫКЛЮЧЕНО по умолчанию</strong></td>
+                <td>Активируется <em>только</em> если вы вручную включите «Синхронизация через Chrome Sync» в настройках. Хранит разбитый на фрагменты снимок базы (до 96 КБ), настройки и SHA-256 маркеры удалений в штатном хранилище вашего Google-аккаунта Chrome. Синхронизацией управляет исключительно Google Chrome — разработчик не имеет доступа к этим данным.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Ноль серверов разработчика и ноль передачи третьим лицам:</strong> У SignTrail нет собственных
+          серверов, систем сбора сбоев, аналитики, телеметрии и рекламы. Ваши данные никогда не продаются, не
+          сдаются в аренду и не передаются третьим лицам.
+        </p>
+      </section>
+
+      <section class="card" id="ru-google-import">
+        <h2>5. Импорт подключений Google по запросу пользователя</h2>
+        <p>
+          Для быстрого старта в SignTrail встроен опциональный импорт со страницы
+          <code>https://myaccount.google.com/connections</code>.
+        </p>
+        <ul>
+          <li>Скрипт импорта остаётся <strong>полностью неактивным при загрузке страницы</strong> и никогда не сканирует её автоматически.</li>
+          <li>Сканирование запускается <strong>только</strong> после того, как вы явно нажмёте кнопку сканирования в popup или панели управления SignTrail.</li>
+          <li>Считываются только видимые названия подключённых приложений, предполагаемые домены и активный email Google на странице; перед сохранением показывается редактируемая таблица предпросмотра, и сохраняются <strong>только</strong> отмеченные вами строки.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="ru-permissions">
+        <h2>6. Зачем нужны разрешения браузера</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Разрешение</th>
+                <th>Зачем оно используется в SignTrail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Локальное сохранение записей (<code>storage.local</code>), временный контекст OAuth в RAM (<code>storage.session</code>) и опциональная синхронизация через Chrome Sync (<code>storage.sync</code>).</td>
+              </tr>
+              <tr>
+                <td><code>webNavigation</code></td>
+                <td>Связывание всплывающих окон и перенаправлений OAuth (включая промежуточные брокеры Auth0, Firebase, Clerk, Amazon Cognito, Okta, Supabase) с доменом исходного сайта без ведения истории посещений.</td>
+              </tr>
+              <tr>
+                <td>Доступ к сайтам (<code>http://*/*</code>, <code>https://*/*</code>)</td>
+                <td>Пользователи входят на произвольные сайты в интернете. Доступ нужен для распознавания форм входа и кнопок OAuth, показа изолированной Shadow DOM подсказки, подсветки аккаунта в окнах выбора OAuth, пассивного обнаружения FedCM/Passkey и определения домена HTTP/HTTPS-вкладок для OAuth и бейджа.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="ru-cws-limited-use">
+        <h2>7. Соответствие Chrome Web Store User Data Policy (Limited Use)</h2>
+        <div class="callout">
+          <strong class="title">Заявление об ограниченном использовании (Limited Use)</strong>
+          Обработка и использование данных, получаемых SignTrail через API браузера и веб-страницы, строго соответствуют
+          <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq/" target="_blank" rel="noopener noreferrer">Политике использования пользовательских данных Chrome Web Store</a>,
+          включая требования Limited Use:
+          <ul style="margin-top: 8px;">
+            <li>Данные используются исключительно для реализации и улучшения единой пользовательской функции SignTrail (запоминание и подсветка способов входа и аккаунтов по сайтам).</li>
+            <li>Данные никогда не продаются и не передаются третьим лицам (SignTrail не отправляет данные на серверы разработчика или сторонние серверы).</li>
+            <li>Данные никогда не используются для таргетированной рекламы, профилирования, перепродажи или оценки кредитоспособности / выдачи займов.</li>
+            <li>Люди не имеют доступа к вашим данным — вся обработка происходит локально в браузере.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" id="ru-controls">
+        <h2>8. Управление данными, экспорт и удаление</h2>
+        <p>Вы полностью контролируете локальную базу SignTrail в любой момент:</p>
+        <ul>
+          <li><strong>Просмотр, редактирование и удаление:</strong> Любую отдельную запись или весь сайт можно изменить или удалить в popup или в разделе «Все сайты» панели управления.</li>
+          <li><strong>Пауза и исключения:</strong> Вы можете поставить SignTrail на паузу в настройках или исключить отдельные домены кнопкой «Не показывать здесь» / списком «Игнорируемые сайты».</li>
+          <li><strong>Экспорт и импорт JSON:</strong> Скачайте локальную резервную копию (<code>signtrail-backup-YYYY-MM-DD.json</code>) или восстановите/объедините записи в разделе <em>Панель управления → Импорт и бэкап</em>.</li>
+          <li><strong>Полная очистка в 2 шага:</strong> В разделе <em>Панель управления → Импорт и бэкап → Очистить всю базу</em> подтвердите удаление, чтобы стереть все локальные записи, сбросить настройки, очистить <code>chrome.storage.session</code> и передать сброс в Chrome Sync (если он использовался).</li>
+          <li><strong>Удаление расширения:</strong> Удаление SignTrail из Chrome безвозвратно стирает всё локальное хранилище расширения (<code>chrome.storage.local</code> и <code>chrome.storage.session</code>).</li>
+        </ul>
+      </section>
+
+      <section class="card" id="ru-contact">
+        <h2>9. Обновления политики и контакты</h2>
+        <p>
+          При изменении порядка обработки данных в будущих версиях SignTrail эта страница будет обновлена с новой
+          датой вступления в силу до публикации обновления в Chrome Web Store.
+        </p>
+        <div class="contact-box">
+          <p><strong>Контакты по вопросам конфиденциальности и поддержки:</strong></p>
+          <p>
+            Email: <a class="contact-email" href="mailto:m9031934129@gmail.com">m9031934129@gmail.com</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>SignTrail — Login Method &amp; Account Memory</span>
+      <span>Effective Date: December 2, 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var en = document.getElementById("lang-en");
+      var ru = document.getElementById("lang-ru");
+      if (!en || !ru) return;
+      function syncLang() {
+        document.documentElement.lang = ru.checked ? "ru" : "en";
+      }
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "ru" || window.location.hash === "#ru") {
+        ru.checked = true;
+      }
+      syncLang();
+      en.addEventListener("change", syncLang);
+      ru.addEventListener("change", syncLang);
+    })();
+  </script>
+</body>
+</html>
